@@ -1,5 +1,5 @@
 import express from "express";
-import { applyLeave, getMyLeaves, getAllLeaves, updateLeaveStatus, cancelLeave } from "../controllers/LeaveController.js";
+import { applyLeave, getMyLeaves, getAllLeaves, updateLeaveStatus, cancelLeave } from "../controllers/leaveController.js";
 import { protect, adminOnly } from "../middleware/auth.js";
 
 const router = express.Router();

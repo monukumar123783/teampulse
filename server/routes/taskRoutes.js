@@ -6,7 +6,7 @@ import {
   updateTask,
   updateTaskStatus,
   deleteTask,
-} from "../controllers/taskControllers.js";
+} from "../controllers/taskController.js";
 import { protect, adminOnly } from "../middleware/auth.js";
 
 const router = express.Router();

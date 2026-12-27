@@ -6,7 +6,7 @@ import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import employeeRoutes from "./routes/employeeRoutes.js";
 import attendanceRoutes from "./routes/attendanceRoutes.js";
-import leaveRoutes from "./routes/LeaveRoutes.js";
+import leaveRoutes from "./routes/leaveRoutes.js";
 import payslipRoutes from "./routes/payslipRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import taskRoutes from "./routes/taskRoutes.js";
@@ -14,8 +14,10 @@ import performanceRoutes from "./routes/performanceRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
 
-import dns from 'node:dns';
-dns.setServers(['8.8.8.8', '8.8.4.4']);
+import dns from "node:dns";
+if (process.env.NODE_ENV !== "production") {
+  dns.setServers(["8.8.8.8", "8.8.4.4"]);
+}
 const app = express()
 const PORT = process.env.PORT || 4000 ;
 
@@ -24,7 +26,7 @@ app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
 app.use(express.json())
 app.use(multer().none())
 // routes
-
+app.get("/", (req, res) => res.send("TeamPulse API running"));
 app.get("/", (req,res)=>
     res.send("server is running")
 )

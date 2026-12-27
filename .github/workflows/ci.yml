@@ -22,6 +22,10 @@ jobs:
       - run: npm ci
       - name: Syntax check every server file
         run: find . -name "*.js" -not -path "./node_modules/*" -print0 | xargs -0 -n1 node --check
+      # Linux treats File.js and file.js as different files, Windows does not.
+      # Loading every route file makes Node resolve all its imports, so a wrong letter case fails here.
+      - name: Check that every import resolves
+        run: for f in routes/*.js; do node --input-type=module -e "await import('./$f')" || exit 1; done
       - name: Unit tests
         run: npm test
 
